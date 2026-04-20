@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>隆昌夏布·小小织匠</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:"微软雅黑"}
+        body{background:#fff7e6;color:#3d2b1f}
+        .game-box{max-width:700px;margin:30px auto;background:#fff;border-radius:12px;box-shadow:0 0 12px #ddd;padding:20px}
+        .title{text-align:center;font-size:26px;color:#96613b;margin-bottom:10px}
+        .tip{text-align:center;color:#795538;margin-bottom:20px}
+        .stage{display:none;text-align:center;padding:20px}
+        .stage.active{display:block}
+        .stage-img{width:240px;margin:10px auto}
+        .stage-text{font-size:18px;margin:10px 0}
+        .stage-desc{color:#666;margin-bottom:15px}
+        .btn{background:#d2a679;color:white;border:none;padding:10px 24px;border-radius:8px;font-size:16px;cursor:pointer;margin:6px}
+        .btn:hover{background:#b5885b}
+        .progress{text-align:center;margin:10px 0;font-size:16px;color:#8c6a46}
+        .cloth-box{width:300px;height:160px;border:1px solid #d2a679;margin:10px auto;background:#faf3e9}
+        .thread{width:2px;background:#ddd;display:inline-block;height:140px;margin:0 1px}
+        .thread.weave{background:#a67c52}
+        .final-img{width:280px;margin:20px auto}
+        .cert{text-align:center;border:2px solid #a67c52;padding:20px;margin-top:20px;border-radius:10px;background:#fff9f0}
+    </style>
+</head>
+<body>
+<div class="game-box">
+    <div class="title">隆昌夏布 · 小小织匠</div>
+    <div class="tip">国家级非物质文化遗产 · 手工夏布体验</div>
+    <div class="progress" id="progress">第1关：准备苎麻</div>
+
+    <!-- 第1关 -->
+    <div class="stage active" id="s1">
+        <div class="stage-img">🌾</div>
+        <div class="stage-text">第一步：选取苎麻</div>
+        <div class="stage-desc">夏布以苎麻为原料，是隆昌传统特产，纤维细长坚韧。</div>
+        <button class="btn" onclick="next(2)">开始处理麻料</button>
+    </div>
+
+    <!-- 第2关 -->
+    <div class="stage" id="s2">
+        <div class="stage-img">🪡</div>
+        <div class="stage-text">第二步：绩纱</div>
+        <div class="stage-desc">将苎麻撕成细纱，手工接长，这是最考验耐心的步骤。</div>
+        <button class="btn" onclick="next(3)">完成绩纱</button>
+    </div>
+
+    <!-- 第3关 -->
+    <div class="stage" id="s3">
+        <div class="stage-img">🧵</div>
+        <div class="stage-text">第三步：牵经</div>
+        <div class="stage-desc">把纱线排列整齐，拉成经线，为织布做准备。</div>
+        <button class="btn" onclick="next(4)">开始织布</button>
+    </div>
+
+    <!-- 第4关 织布核心 -->
+    <div class="stage" id="s4">
+        <div class="stage-text">第四步：手工织布</div>
+        <div class="stage-desc">点击下方丝线进行穿梭编织，点亮全部丝线即完成</div>
+        <div class="cloth-box" id="cloth"></div>
+        <button class="btn" onclick="weave()">穿梭织线</button>
+    </div>
+
+    <!-- 第5关 成品 -->
+    <div class="stage" id="s5">
+        <div class="final-img">🥋</div>
+        <div class="stage-text">恭喜！你织出了隆昌夏布</div>
+        <div class="stage-desc">夏布轻薄透气、古朴雅致，是中国传统纺织瑰宝。</div>
+        <div class="cert">
+            <h3>🏅 夏布小匠人 荣誉证书</h3>
+            <p>成功体验国家级非遗·隆昌夏布纺织技艺</p >
+        </div>
+        <button class="btn" onclick="restart()">再来一次</button>
+    </div>
+</div>
+
+<script>
+    let current = 1;
+    let weaveCount = 0;
+    const totalThread = 60;
+
+    // 初始化织布格
+    function initCloth(){
+        let cloth = document.getElementById('cloth');
+        cloth.innerHTML = '';
+        weaveCount = 0;
+        for(let i=0;i<totalThread;i++){
+            let t = document.createElement('div');
+            t.className = 'thread';
+            cloth.appendChild(t);
+        }
+    }
+
+    // 织线动画
+    function weave(){
+        if(weaveCount >= totalThread){
+            next(5);
+            return;
+        }
+        let ts = document.querySelectorAll('.thread');
+        ts[weaveCount].classList.add('weave');
+        weaveCount++;
+    }
+
+    // 关卡切换
+    function next(n){
+        document.querySelector('.stage.active').classList.remove('active');
+        document.getElementById('s'+n).classList.add('active');
+        current = n;
+        document.getElementById('progress').innerText = 
+            n==5 ? '完成！夏布织造成功' : `第${n}关：${getStageName(n)}`;
+        if(n==4) initCloth();
+    }
+
+    function getStageName(n){
+        const names = ['','准备苎麻','绩纱','牵经','织布'];
+        return names[n];
+    }
+
+    function restart(){
+        next(1);
+    }
+</script>
+</body>
+</html>
